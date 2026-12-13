@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieHub | Create Account</title>
+
+<style>
+:root {
+    --primary: #f15a24;
+    --primary-dark: #d94816;
+    --ink: #202124;
+    --muted: #777b83;
+    --line: #eceef1;
+    --page: #f5f4f2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px max(5vw, 22px);
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+}
+
+.brand-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--primary);
+}
+
+.location {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-link {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.top-link:hover {
+    background: #fff1eb;
+    color: var(--primary-dark);
+}
+
+.signup-nav {
+    padding: 10px 17px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.signup-nav:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================
+   SIGNUP LAYOUT
+========================= */
+
+.signup-page {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+.signup-container {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    width: 100%;
+    max-width: 1120px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .08);
+}
+
+/* =========================
+   LEFT IMAGE
+========================= */
+
+.signup-image-section {
+    position: relative;
+    min-height: 720px;
+    overflow: hidden;
+    background: #36291f;
+}
+
+.signup-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 35px 28px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, .78),
+        rgba(0, 0, 0, .08) 65%
+    );
+    pointer-events: none;
+}
+
+.image-caption {
+    color: #fff;
+}
+
+.tagline {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(241, 90, 36, .95);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.image-caption h2 {
+    margin-bottom: 12px;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 850;
+}
+
+.image-caption p {
+    color: #eee;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =========================
+   RIGHT FORM
+========================= */
+
+.signup-form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 42px 55px;
+}
+
+.signup-heading {
+    margin-bottom: 26px;
+}
+
+.signup-heading h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.signup-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #454545;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dedede;
+    border-radius: 11px;
+    outline: none;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.form-group input {
+    height: 45px;
+}
+
+.form-group textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(241, 90, 36, .09);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa;
+}
+
+/* PASSWORD VISIBILITY */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 35px;
+    right: 14px;
+    border: 0;
+    background: transparent;
+    color: #777;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ROLE CHOICES */
+
+.role-section {
+    margin: 19px 0;
+}
+
+.role-heading {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.role-option {
+    position: relative;
+}
+
+.role-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.role-option label {
+    display: flex;
+    min-height: 53px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 5px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    background: #fff;
+    color: #555;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.role-option input:checked + label {
+    border-color: var(--primary);
+    background: #fff1eb;
+    color: var(--primary-dark);
+}
+
+.role-option label:hover {
+    border-color: var(--primary);
+}
+
+.role-option input:focus-visible + label {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ERROR MESSAGE */
+
+.form-error {
+    margin-bottom: 12px;
+    color: #c0392b;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+/* SUBMIT BUTTON */
+
+.signup-button {
+    width: 100%;
+    height: 47px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .3s, transform .2s;
+}
+
+.signup-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* LOGIN LINK */
+
+.login-text {
+    margin-top: 22px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+.login-text a {
+    color: var(--primary-dark);
+    font-weight: 800;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+    .signup-container {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .signup-image-section {
+        grid-row: 1;
+        min-height: 280px;
+    }
+
+    .signup-form-section {
+        padding: 40px;
+    }
+
+    .image-caption h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        gap: 8px;
+        padding: 13px 15px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .location {
+        font-size: 10px;
+    }
+
+    .top-actions {
+        gap: 4px;
+    }
+
+    .top-link {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
+    .signup-nav {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .signup-page {
+        padding: 18px 12px;
+    }
+
+    .signup-container {
+        border-radius: 16px;
+    }
+
+    .signup-image-section {
+        min-height: 220px;
+    }
+
+    .signup-form-section {
+        padding: 30px 22px;
+    }
+
+    .signup-heading h1 {
+        font-size: 26px;
+    }
+
+    .image-caption h2 {
+        font-size: 24px;
+    }
+
+    .image-caption p {
+        font-size: 13px;
+    }
+
+    .role-options {
+        gap: 5px;
+    }
+
+    .role-option label {
+        font-size: 11px;
+    }
+}
+/* DARK GREEN + NEON GREEN THEME */
+:root {
+    --primary: #39ff14;
+    --primary-dark: #6aff4b;
+    --ink: #f2f5f2;
+    --muted: #a1aaa1;
+    --line: #29372b;
+    --page: #070d08;
+}
+
+/* Page background */
+body {
+    background:
+        linear-gradient(rgba(7, 13, 8, .93), rgba(7, 13, 8, .96)),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 72px,
+            #1b2b1d 73px 74px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 72px,
+            #1b2b1d 73px 74px
+        );
+    color: var(--ink);
+}
+
+/* Navbar */
+.topbar {
+    background: rgba(7, 13, 8, .97);
+    border-bottom-color: #253127;
+}
+
+.brand {
+    color: #f2f5f2;
+}
+
+.brand span {
+    color: #39ff14;
+}
+
+.location {
+    color: #a1aaa1;
+}
+
+/* Navigation links */
+.top-link {
+    color: var(--text, #f2f5f2);
+}
+
+.top-link:hover {
+    background: #142319;
+    color: #39ff14;
+}
+
+.signup-nav {
+    background: #39ff14;
+    color: #071006;
+}
+
+.signup-nav:hover {
+    background: #6aff4b;
+}
+
+/* Signup card */
+.signup-container {
+    background: #101a12;
+    border: 1px solid #29372b;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+/* Right-side form */
+.signup-form-section {
+    background: #101a12;
+    color: #f2f5f2;
+}
+
+.signup-heading h1 {
+    color: #f2f5f2;
+}
+
+.signup-heading p,
+.login-text {
+    color: #a1aaa1;
+}
+
+/* Labels and inputs */
+.form-group label,
+.role-heading {
+    color: #f2f5f2;
+}
+
+.form-group input,
+.form-group textarea {
+    background: #172319;
+    color: #f2f5f2;
+    border-color: #2b3b2e;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #879187;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #39ff14;
+    box-shadow: 0 0 0 3px rgba(57, 255, 20, .09);
+}
+
+/* Password visibility button */
+.toggle-password {
+    color: #a1aaa1;
+}
+
+/* Role choices */
+.role-option label {
+    background: #121d14;
+    color: #a1aaa1;
+    border-color: #29372b;
+}
+
+.role-option input:checked + label {
+    background: #142319;
+    color: #75d86a;
+    border-color: #39ff14;
+}
+
+.role-option label:hover {
+    border-color: #39ff14;
+}
+
+.role-option input:focus-visible + label {
+    outline-color: #39ff14;
+}
+
+/* Error message */
+.form-error {
+    color: #ff7777;
+}
+
+/* Create Account button */
+.signup-button {
+    background: #39ff14;
+    color: #071006;
+    box-shadow: 0 0 18px rgba(57, 255, 20, .22);
+}
+
+.signup-button:hover {
+    background: #6aff4b;
+}
+
+/* Login link */
+.login-text a {
+    color: #75d86a;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="topbar">
+    <div class="brand-section">
+        <a class="brand" href="/naFood/callHome">mana<span>Food.</span></a>
+        <div class="location">⌖ Delivering deliciousness to your doorstep</div>
+    </div>
+
+    <nav class="top-actions" aria-label="Main navigation">
+        <a href="/naFood/callHome">Home</a>
+        <a class="top-link" href="cart.jsp">🛒 Cart</a>
+        <a class="top-link" href="login.html">Login</a>
+        <a class="signup-nav" href="signup.html">Sign Up</a>
+    </nav>
+</header>
+
+<main class="signup-page">
+    <div class="signup-container">
+
+        <!-- LEFT SIDE: FOOD IMAGE -->
+        <section class="signup-image-section">
+            <img
+                class="signup-image"
+                src="assets/images/signup-food.jpg"
+                alt="Freshly prepared food"
+                onerror="this.onerror=null;this.src='assets/images/restaurants/rrr.jpg';">
+
+            <div class="image-overlay">
+                <div class="image-caption">
+                    <span class="tagline">GOOD FOOD. GOOD MOOD.</span>
+                    <h2>Join manaFood.</h2>
+                    <p>
+                        Discover amazing restaurants, explore delicious
+                        cuisines and get your favourite food delivered
+                        to your doorstep.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDE: SIGNUP FORM -->
+        <section class="signup-form-section">
+            <div class="signup-heading">
+                <h1>Create an account</h1>
+                <p>Sign up with your details to join manaFood.</p>
+            </div>
+
+            <form class="signup-form"
+                  action="signup"
+                  method="post"
+                  novalidate
+                  onsubmit="return validateSignup()">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter your full name"
+                           maxlength="45"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           maxlength="45"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel"
+                           id="mobile"
+                           name="mobile"
+                           placeholder="Enter your mobile number"
+                           maxlength="15"
+                           pattern="[0-9]{10,15}"
+                           inputmode="numeric"
+                           autocomplete="tel"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address"
+                              name="address"
+                              placeholder="Enter your delivery address"
+                              maxlength="45"
+                              autocomplete="street-address"
+                              required></textarea>
+                </div>
+
+                <div class="form-group password-wrap">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           required>
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)"
+                            aria-label="Show password">◉</button>
+                </div>
+
+                <div class="form-group password-wrap">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           required>
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('confirmPassword', this)"
+                            aria-label="Show password">◉</button>
+                </div>
+
+                <div class="role-section">
+                    <span class="role-heading">Select Your Role</span>
+
+                    <div class="role-options">
+                        <div class="role-option">
+                            <input type="radio"
+                                   id="admin"
+                                   name="role"
+                                   value="Admin"
+                                   required>
+                            <label for="admin">Admin</label>
+                        </div>
+
+                        <div class="role-option">
+                            <input type="radio"
+                                   id="customer"
+                                   name="role"
+                                   value="customer"
+                                   required>
+                            <label for="customer">Customer</label>
+                        </div>
+
+                        <div class="role-option">
+                            <input type="radio"
+                                   id="deliveryAgent"
+                                   name="role"
+                                   value="deliveryAgent"
+                                   required>
+                            <label for="deliveryAgent">Delivery Agent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="form-error" id="formError" aria-live="polite"></p>
+
+                <button type="submit" class="signup-button">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="login-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+function togglePassword(fieldId, button) {
+    const field = document.getElementById(fieldId);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "◎";
+        button.setAttribute("aria-label", "Hide password");
+    } else {
+        field.type = "password";
+        button.textContent = "◉";
+        button.setAttribute("aria-label", "Show password");
+    }
+}
+
+function showPopup(message, field) {
+    alert(message);
+
+    if (field) {
+        field.focus();
+    }
+}
+
+function validateSignup() {
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const mobile = document.getElementById("mobile");
+    const address = document.getElementById("address");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const role = document.querySelector('input[name="role"]:checked');
+
+    const nameValue = name.value.trim();
+    const emailValue = email.value.trim();
+    const mobileValue = mobile.value.trim();
+    const addressValue = address.value.trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const mobilePattern = /^[0-9]{10,15}$/;
+
+    if (nameValue === "") {
+        showPopup("Please enter your full name.", name);
+        return false;
+    }
+
+    if (nameValue.length > 45) {
+        showPopup("Name cannot exceed 45 characters.", name);
+        return false;
+    }
+
+    if (!emailPattern.test(emailValue)) {
+        showPopup("Please enter a valid email address.", email);
+        return false;
+    }
+
+    if (emailValue.length > 45) {
+        showPopup("Email cannot exceed 45 characters.", email);
+        return false;
+    }
+
+    if (!mobilePattern.test(mobileValue)) {
+        showPopup("Mobile number must contain 10 to 15 digits.", mobile);
+        return false;
+    }
+
+    if (addressValue === "") {
+        showPopup("Please enter your delivery address.", address);
+        return false;
+    }
+
+    if (addressValue.length > 45) {
+        showPopup("Address cannot exceed 45 characters.", address);
+        return false;
+    }
+
+    if (password.value.length < 8) {
+        showPopup("Password must contain at least 8 characters.", password);
+        return false;
+    }
+
+    if (password.value !== confirmPassword.value) {
+        showPopup("Password and Confirm Password do not match.", confirmPassword);
+        return false;
+    }
+
+    if (!role) {
+        showPopup("Please select your role.", document.getElementById("admin"));
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

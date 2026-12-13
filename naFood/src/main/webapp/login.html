@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - manaFood.</title>
+
+<style>
+:root {
+	--bg: #070d08;
+	--panel: #101a12;
+	--panel-soft: #142017;
+	--green: #39ff14;
+	--green-soft: #75d86a;
+	--text: #f2f5f2;
+	--muted: #a1aaa1;
+	--line: #29372b;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+	min-height: 100vh;
+	color: var(--text);
+	background: linear-gradient(rgba(7, 13, 8, .93), rgba(7, 13, 8, .96)),
+		repeating-linear-gradient(0deg, transparent 0 72px, #1b2b1d 73px 74px),
+		repeating-linear-gradient(90deg, transparent 0 72px, #1b2b1d 73px 74px);
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* NAVBAR */
+.topbar {
+	min-height: 72px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 12px 4%;
+	background: rgba(7, 13, 8, .97);
+	border-bottom: 1px solid #253127;
+}
+
+.brand-section {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+    color: #f2f5f2;
+}
+
+.brand span {
+	color: #39ff14; /* Food. — neon green */
+}
+
+.location {
+	color: #a1aaa1; /* tagline — muted gray */
+}
+
+.top-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.top-link {
+	padding: 10px 12px;
+	border-radius: 9px;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	transition: .2s;
+}
+
+.top-link:hover {
+	color: var(--green);
+	background: #142017;
+}
+
+.signup-nav {
+	padding: 10px 17px;
+	border-radius: 9px;
+	background: var(--green);
+	color: #071006;
+	font-size: 13px;
+	font-weight: 800;
+	white-space: nowrap;
+	box-shadow: 0 0 16px rgba(57, 255, 20, .22);
+	transition: .2s;
+}
+
+.signup-nav:hover {
+	background: #6aff4b;
+	transform: translateY(-1px);
+}
+
+/* LOGIN PAGE */
+.login-page {
+	min-height: calc(100vh - 72px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 45px 20px;
+}
+
+.login-container {
+	display: grid;
+	grid-template-columns: .95fr 1.05fr;
+	width: 100%;
+	max-width: 1120px;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	background: rgba(16, 26, 18, .96);
+	box-shadow: 0 15px 45px rgba(0, 0, 0, .35);
+}
+
+/* LEFT IMAGE */
+.login-image {
+	position: relative;
+	min-height: 500px;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+	padding: 35px 28px;
+	color: white;
+	background: linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .55)),
+		url("assets/images/signup-food.jpg");
+	background-size: cover;
+	background-position: center;
+}
+
+.image-caption {
+	color: #fff;
+}
+
+.tagline {
+	display: inline-block;
+	margin-bottom: 15px;
+	padding: 8px 14px;
+	border-radius: 30px;
+	background: var(--green);
+	color: #071006;
+	font-size: 11px;
+	font-weight: 800;
+}
+
+.login-image h2 {
+	font-size: 32px;
+	line-height: 1.2;
+	margin-bottom: 12px;
+	font-weight: 850;
+}
+
+.login-image p {
+	color: #e0e5e0;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* RIGHT LOGIN FORM */
+.login-form {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 50px 55px;
+}
+
+.login-heading {
+	margin-bottom: 28px;
+}
+
+.login-heading h1 {
+	font-size: 29px;
+	font-weight: 850;
+	letter-spacing: -.8px;
+	color: var(--text);
+	margin-bottom: 8px;
+}
+
+.login-heading p {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.form-group {
+	margin-bottom: 20px;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 8px;
+	color: var(--text);
+	font-size: 13px;
+	font-weight: 650;
+}
+
+.form-group input {
+	width: 100%;
+	height: 46px;
+	padding: 12px 15px;
+	border: 1px solid #2b3b2e;
+	border-radius: 9px;
+	outline: none;
+	background: #101a12;
+	color: var(--text);
+	font-size: 14px;
+	transition: border .2s, box-shadow .2s;
+}
+
+.form-group input::placeholder {
+	color: #879187;
+}
+
+.form-group input:focus {
+	border-color: var(--green);
+	box-shadow: 0 0 0 3px rgba(57, 255, 20, .09);
+}
+
+/* PASSWORD VISIBILITY */
+.password-box {
+	position: relative;
+}
+
+.password-box input {
+	padding-right: 65px;
+}
+
+.show-password {
+	position: absolute;
+	right: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	border: none;
+	background: transparent;
+	color: var(--green-soft);
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 650;
+}
+
+/* REMEMBER / FORGOT */
+.form-options {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 24px;
+	font-size: 12px;
+}
+
+.remember {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	color: var(--muted);
+}
+
+.remember input {
+	accent-color: var(--green);
+}
+
+.form-options a {
+	color: var(--green-soft);
+	font-weight: 600;
+}
+
+.form-options a:hover, .signup-link a:hover {
+	text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+	width: 100%;
+	height: 47px;
+	border: none;
+	border-radius: 9px;
+	background: var(--green);
+	color: #071006;
+	font-size: 14px;
+	font-weight: 850;
+	cursor: pointer;
+	box-shadow: 0 0 18px rgba(57, 255, 20, .22);
+	transition: background .2s, transform .2s;
+}
+
+.login-btn:hover {
+	background: #6aff4b;
+	transform: translateY(-2px);
+}
+
+.signup-link {
+	margin-top: 20px;
+	color: var(--muted);
+	text-align: center;
+	font-size: 12px;
+}
+
+.signup-link a {
+	color: var(--green-soft);
+	font-weight: 800;
+}
+
+/* RESPONSIVE */
+@media ( max-width : 900px) {
+	.login-container {
+		grid-template-columns: 1fr;
+		max-width: 650px;
+	}
+	.login-image {
+		min-height: 280px;
+	}
+	.login-form {
+		padding: 40px;
+	}
+	.login-image h2 {
+		font-size: 28px;
+	}
+}
+
+@media ( max-width : 600px) {
+	.topbar {
+		gap: 10px;
+		padding: 12px 15px;
+	}
+	.brand {
+		font-size: 21px;
+	}
+	.location {
+		font-size: 9px;
+	}
+	.top-actions {
+		gap: 3px;
+	}
+	.top-link {
+		padding: 8px 5px;
+		font-size: 11px;
+	}
+	.signup-nav {
+		padding: 9px 10px;
+		font-size: 11px;
+	}
+	.login-page {
+		padding: 22px 12px;
+	}
+	.login-container {
+		border-radius: 15px;
+	}
+	.login-image {
+		min-height: 220px;
+		padding: 25px 22px;
+	}
+	.login-form {
+		padding: 30px 22px;
+	}
+	.login-heading h1 {
+		font-size: 25px;
+	}
+	.login-image h2 {
+		font-size: 24px;
+	}
+	.login-image p {
+		font-size: 13px;
+	}
+	.form-options {
+		flex-wrap: wrap;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<!-- NAVBAR -->
+	<header class="topbar">
+		<div class="brand-section">
+			<a class="brand" href="${pageContext.request.contextPath}/callHome">mana<span>Food.</span></a>
+			</a>
+
+			<div class="location">⌖ Delivering deliciousness to your
+				doorstep</div>
+		</div>
+
+		<nav class="top-actions" aria-label="Main navigation">
+			<a class="top-link" href="/naFood/callHome">Home</a> <a
+				class="top-link" href="/naFood/location">＋ Location</a> <a
+				class="top-link" href="cart.jsp">🛒 Cart</a> <a class="top-link"
+				href="login.html">Login</a> <a class="signup-nav" href="signup.html">Sign
+				Up</a>
+		</nav>
+	</header>
+
+	<!-- LOGIN SECTION -->
+	<main class="login-page">
+		<div class="login-container">
+
+			<!-- LEFT IMAGE SECTION -->
+			<section class="login-image">
+				<div class="image-caption">
+					<span class="tagline">GOOD FOOD. GOOD MOOD.</span>
+
+					<h2>Welcome Back!</h2>
+
+					<p>Login to your account and enjoy your favourite food
+						delivered fresh to your doorstep.</p>
+				</div>
+			</section>
+
+			<!-- RIGHT LOGIN FORM -->
+			<section class="login-form">
+				<div class="login-heading">
+					<h1>Login</h1>
+					<p>Enter your email and password to continue.</p>
+				</div>
+
+				<form action="login" method="post" onsubmit="return validateLogin()">
+
+					<div class="form-group">
+						<label for="email">Email Address</label> <input type="email"
+							id="email" name="email" placeholder="Enter your email"
+							autocomplete="email" required>
+					</div>
+
+					<div class="form-group">
+						<label for="password">Password</label>
+
+						<div class="password-box">
+							<input type="password" id="password" name="password"
+								placeholder="Enter your password"
+								autocomplete="current-password" required>
+
+							<button type="button" class="show-password"
+								onclick="togglePassword()">Show</button>
+						</div>
+					</div>
+
+					<div class="form-options">
+						<label class="remember"> <input type="checkbox"
+							name="remember"> Remember Me
+						</label> <a href="forgot-password">Forgot Password?</a>
+					</div>
+
+					<button type="submit" class="login-btn">Login</button>
+				</form>
+
+				<p class="signup-link">
+					Don't have an account? <a href="signup.html">Create Account</a>
+				</p>
+			</section>
+
+		</div>
+	</main>
+
+	<script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".show-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+
+        function validateLogin() {
+            const email = document.getElementById("email");
+            const password = document.getElementById("password");
+
+            if (email.value.trim() === "") {
+                alert("Please enter your email address.");
+                email.focus();
+                return false;
+            }
+
+            if (password.value.trim() === "") {
+                alert("Please enter your password.");
+                password.focus();
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

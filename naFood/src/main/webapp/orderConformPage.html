@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed | manaFood</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #080f0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f2f5f2;
+        }
+
+        .confirmation-container {
+            width: 90%;
+            max-width: 550px;
+            background-color: #101b12;
+            padding: 50px 30px;
+            text-align: center;
+            border: 1px solid #263b29;
+            border-radius: 15px;
+            box-shadow: 0 0 35px rgba(40, 255, 30, 0.08);
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            background-color: #142b17;
+            color: #39ff14;
+            border: 5px solid #1d4822;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            color: #f2f5f2;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #aeb8af;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background-color: #39ff14;
+            color: #071007;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            box-shadow: 0 0 18px rgba(57, 255, 20, 0.25);
+        }
+
+        .explore-btn:hover {
+            background-color: #2be600;
+        }
+
+        .brand {
+            color: #39ff14;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="confirmation-container">
+
+        <div class="brand">manaFood.</div>
+
+        <div class="success-icon">
+            &#10003;
+        </div>
+
+        <h1>Order Confirmed!</h1>
+
+        <p>
+            Thank you for ordering with manaFood.
+            Your order has been placed successfully.
+            <br>
+            Your delicious food is on its way!
+        </p>
+
+        <a class="explore-btn" href="/naFood/callHome">
+            Explore More Restaurants
+        </a>
+
+    </div>
+
+</body>
+</html>
